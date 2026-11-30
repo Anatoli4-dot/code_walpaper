@@ -30,7 +30,7 @@ PAD = 20
 TOPBAR_H = 46
 BOTBAR_H = 40
 GAP = 10
-COLS = [640, 820, 600, 700, 616]
+COLS = [530, 530, 550, 620, 556, 580]
 
 FS = 16           # body font size
 TITLE_FS = 17
@@ -188,7 +188,10 @@ ZSHRC = [
     'POWERLEVEL9K_MODE="nerdfont-complete"',
     'POWERLEVEL9K_LEFT_PROMPT=(dir vcs newline)',
     'POWERLEVEL9K_RIGHT_PROMPT=(status time)',
-    'plugins=(zsh-autosuggestions zsh-syntax-highlighting)',
+    'plugins=(',
+    '  zsh-autosuggestions',
+    '  zsh-syntax-highlighting',
+    ')',
     'zstyle \':completion:*\' menu select',
     'source $ZSH/oh-my-zsh.sh',
     'source ~/.p10k.zsh',
@@ -296,12 +299,12 @@ MACOS = [
 ONELINERS = [
     ("echo $PATH", "print PATH entries"),
     ("history | grep foo", "search history"),
-    ("du -sh * | sort -h", "biggest folders first"),
+    ("du -sh * | sort -hr", "largest entries first"),
     ("ps aux --sort=-%cpu", "top by cpu usage"),
     ("lsof -i -P -n | grep LISTEN", "listening ports"),
     ("diff -u a.txt b.txt", "compare two files"),
     ("jq '.items[0]' data.json", "read json field"),
-    ("find . -type f -mtime +7", "files older than a week"),
+    ("find . -type f -mtime +7", "older files"),
 ]
 
 SHORTCUTS = [
@@ -320,16 +323,66 @@ SHORTCUTS = [
     ("Alt + .", "insert last argument"),
     ("Alt + B", "move word left"),
     ("Alt + F", "move word right"),
-    ("Shift + Tab", "search last command"),
     ("Cmd + K", "clear terminal (macOS)"),
     ("Cmd + T", "new terminal tab"),
     ("Cmd + W", "close terminal tab"),
-    ("Cmd + Space", "spotlight search"),
     ("Ctrl + Shift + T", "reopen closed tab"),
     ("Ctrl + Shift + C", "copy terminal text"),
     ("Ctrl + Shift + V", "paste terminal text"),
-    ("Ctrl + PageUp", "previous pane (tmux)"),
-    ("Ctrl + PageDown", "next pane (tmux)"),
+]
+
+MAC_SHORTCUTS = [
+    ("Cmd + Space", "open Spotlight"),
+    ("Cmd + Tab", "switch apps"),
+    ("Cmd + `", "switch app windows"),
+    ("Cmd + Opt + Esc", "open Force Quit"),
+    ("Ctrl + Cmd + Q", "lock screen"),
+    ("Cmd + Shift + 4", "capture an area"),
+    ("Cmd + Shift + 5", "capture controls"),
+    ("Cmd + Shift + G", "Finder: go to folder"),
+    ("Cmd + Shift + .", "Finder: hidden files"),
+    ("Cmd + Opt + C", "Finder: copy path"),
+    ("Cmd + Opt + V", "Finder: move copied files"),
+    ("Cmd + Shift + N", "Finder: new folder"),
+    ("Space", "Finder: Quick Look"),
+    ("Cmd + 2", "Finder: list view"),
+    ("Cmd + J", "Finder: view options"),
+]
+
+PM2 = [
+    ("pm2 start app.js --name api", "start app"),
+    ("pm2 start ecosystem.config.js", "start config"),
+    ("pm2 list", "list processes"),
+    ("pm2 describe api", "inspect app"),
+    ("pm2 logs api", "follow app logs"),
+    ("pm2 logs api --err", "follow stderr"),
+    ("pm2 monit", "monitor usage"),
+    ("pm2 restart api", "restart app"),
+    ("pm2 reload api", "reload app"),
+    ("pm2 stop api", "stop app"),
+    ("pm2 delete api", "remove from PM2"),
+    ("pm2 startup", "set up autostart"),
+    ("pm2 save", "save app list"),
+    ("pm2 resurrect", "restore app list"),
+    ("pm2 jlist", "list apps as JSON"),
+]
+
+TMUX_KEYS = [
+    ("tmux new -As dev", "create or attach"),
+    ("tmux ls", "list sessions"),
+    ("tmux attach -t dev", "attach to dev"),
+    ("Ctrl + A, d", "detach session"),
+    ("Ctrl + A, s", "choose session"),
+    ("Ctrl + A, c", "new window"),
+    ("Ctrl + A, w", "choose window"),
+    ("Ctrl + A, ,", "rename window"),
+    ("Ctrl + A, |", "split side by side"),
+    ("Ctrl + A, -", "split top/bottom"),
+    ("Ctrl + A, h/l", "focus left/right"),
+    ("Ctrl + A, o", "focus next pane"),
+    ("Ctrl + A, z", "toggle pane zoom"),
+    ("Ctrl + A, [", "enter copy mode"),
+    ("Ctrl + A, ?", "list key bindings"),
 ]
 
 ALIASES = [
@@ -377,7 +430,7 @@ PORTS = [
     ("uptime", "load average"),
     ("ps -U $(whoami)", "my processes"),
     ("watch -n 1 'df -h'", "refresh every second"),
-    ("lsof -p PID", "files opened by a process"),
+    ("lsof -p PID", "open process files"),
     ("pgrep -fl python", "find matching processes"),
 ]
 
@@ -387,16 +440,20 @@ GITFLOW = [
     ("git switch main", "back to main"),
     ("git pull --rebase", "update on top of main"),
     ("git rebase origin/main", "rebase onto main"),
-    ("git commit -m \"fix(auth): refresh token\"", "conventional commit"),
-    ("git push --set-upstream origin HEAD", "first push of a branch"),
-    ("git push --force-with-lease", "safe force push"),
+    ("git commit -m \"fix: refresh token\"", "conventional commit"),
+    ("git push -u origin HEAD", "set upstream"),
+    ("git push --force-with-lease", "guarded force push"),
     ("gh pr create --fill", "open a pull request"),
     ("gh pr checkout 42", "checkout a PR"),
     ("gh pr review --approve", "approve a PR"),
     ("gh pr merge --squash", "merge a PR"),
     ("git tag -a v1.2.0 -m \"release\"", "tag a release"),
     ("git log --oneline --graph --all", "visual history"),
-    ("git stash push -m \"wip\"", "stash work in progress"),
+    ("git stash push -m \"wip\"", "stash local changes"),
+    ("git diff --cached", "review staged changes"),
+    ("git show --stat HEAD", "inspect last commit"),
+    ("git branch -vv", "show tracking branches"),
+    ("gh pr checks", "check PR status"),
 ]
 
 TEAMRULES = [
@@ -422,9 +479,9 @@ CICD = [
     ("make deploy", "deploy to staging"),
     ("npm run build && npm test", "build and test"),
     ("gh workflow run deploy.yml", "run a CI workflow"),
-    ("gh run list --limit 5", "list recent workflow runs"),
+    ("gh run list --limit 5", "list recent runs"),
     ("gh run view ID --log-failed", "read failed job logs"),
-    ("git diff --check", "catch whitespace errors"),
+    ("git diff --check", "find whitespace errors"),
 ]
 
 SCRIPTS = [
@@ -432,17 +489,21 @@ SCRIPTS = [
         '#!/bin/bash',
         'DATE=$(date "+%Y-%m-%d %H:%M:%S")',
         'UPTIME=$(uptime)',
-        'CPU_USAGE=$(top -l 1 | grep "CPU usage" | awk \'{print $3}\')',
+        'CPU_USAGE=$(top -l 1 | grep "CPU usage")',
         'MEM_USAGE=$(memory_pressure | tail -1)',
         'DISK_USAGE=$(df -h / | awk \'NR==2 {print $5}\')',
-        'echo "=== System Monitor ==="',
+        'printf "%s\\n" "$DATE" "$UPTIME" "$CPU_USAGE"',
+        'printf "Memory: %s\\n" "$MEM_USAGE"',
+        'printf "Disk: %s\\n" "$DISK_USAGE"',
     ]),
     ("scripts/backup.sh", [
         'BACKUP_DIR="$HOME/backups"',
         'mkdir -p "$BACKUP_DIR"',
-        'tar -czf "$BACKUP_DIR/backup_$(date +%F).tar.gz" "$HOME/Documents"',
-        'find "$BACKUP_DIR" -name "backup_*.tar.gz" -mtime +7 -delete',
-        'echo "Backup created: $(ls -t "$BACKUP_DIR" | head -1)"',
+        'archive="$BACKUP_DIR/backup_$(date +%F).tar.gz"',
+        'tar -czf "$archive" -C "$HOME" Documents || exit 1',
+        'find "$BACKUP_DIR" -name "backup_*.tar.gz" \\',
+        '  -mtime +7 -delete',
+        'echo "Backup created: $archive"',
     ]),
     ("scripts/deploy.sh", [
         '#!/bin/bash',
@@ -566,7 +627,7 @@ def build_columns():
         Panel("Terminal Shortcuts", rows_kv(SHORTCUTS, key_color=AMBER), len(SHORTCUTS), CYAN, min_width=kv_width(SHORTCUTS)),
         Panel("Useful Aliases", rows_kv(ALIASES, desc_color="#C7D2DC"), len(ALIASES), GREEN, min_width=kv_width(ALIASES)),
         Panel("Docker & Containers", rows_kv(DOCKER), len(DOCKER), AMBER, min_width=kv_width(DOCKER)),
-        Panel("Ports & Processes", rows_kv(PORTS), len(PORTS), CYAN, min_width=kv_width(PORTS)),
+        Panel("CI / CD", rows_kv(CICD), len(CICD), CYAN, min_width=kv_width(CICD)),
     ]
 
     scripts_html = ""
@@ -578,7 +639,6 @@ def build_columns():
     c4 = [
         Panel("Team Git Workflow", rows_kv(GITFLOW), len(GITFLOW), GREEN, min_width=kv_width(GITFLOW)),
         Panel("Team Rules", rows_plain(TEAMRULES, BOLD), len(TEAMRULES), AMBER, min_width=max(len(l) for l in TEAMRULES)*CHAR_W),
-        Panel("CI / CD", rows_kv(CICD), len(CICD), CYAN, min_width=kv_width(CICD)),
         Panel("scripts/", scripts_html, script_rows, GREEN, pack=True, extra=24, min_width=max(len(l) for _, ls in SCRIPTS for l in ls)*CHAR_W),
     ]
 
@@ -607,23 +667,32 @@ def build_columns():
                  f'<span style="color:{AMBER}">{esc(cpu_p)}</span></div>')
 
     c5 = [
+        Panel("PM2 · Node.js processes", rows_kv(PM2), len(PM2), GREEN, min_width=kv_width(PM2)),
+        Panel("macOS Shortcuts", rows_kv(MAC_SHORTCUTS, key_color=AMBER), len(MAC_SHORTCUTS), CYAN, min_width=kv_width(MAC_SHORTCUTS)),
+        Panel("tmux · Ctrl+A prefix", rows_kv(TMUX_KEYS, key_color=AMBER), len(TMUX_KEYS), AMBER, min_width=kv_width(TMUX_KEYS)),
+        Panel("Docker Diagnostics", rows_kv(CONTAINERS), len(CONTAINERS), GREEN, min_width=kv_width(CONTAINERS)),
+    ]
+
+    c6 = [
         Panel("System · Demo snapshot", info, len(SYSTEM_INFO), CYAN),
         Panel("CPU Usage", cpu, len(CPU_ROWS), AMBER),
         Panel("Memory Usage", bars(MEMORY, [GREEN, AMBER, CYAN]), len(MEMORY), GREEN),
         Panel("Disk Usage", bars(DISK, [GREEN, CYAN, AMBER]), len(DISK), CYAN),
         Panel("Network Usage", net, len(NETWORK), AMBER, extra=44),
         Panel("Processes", proc, len(PROCESSES), GREEN),
-        Panel("Docker Diagnostics", rows_kv(CONTAINERS), len(CONTAINERS), AMBER, min_width=kv_width(CONTAINERS)),
+        Panel("Ports & Processes", rows_kv(PORTS), len(PORTS), CYAN, min_width=kv_width(PORTS)),
         Panel("Local Troubleshooting", rows_kv(DIAGNOSTICS), len(DIAGNOSTICS), CYAN, min_width=kv_width(DIAGNOSTICS)),
     ]
 
-    return [c1, c2, c3, c4, c5]
+    return [c1, c2, c3, c4, c5, c6]
 
 
 def build():
     grid_height = H - PAD * 2 - TOPBAR_H - BOTBAR_H - GAP
     column_height = grid_height - GAP
     cols = build_columns()
+    if len(COLS) != len(cols) or sum(COLS) + GAP * (len(cols) - 1) != W - PAD * 2:
+        raise ValueError("Column widths and gaps must fill the wallpaper.")
 
     def col_height(panels, lh):
         return sum(p.min_height(lh) for p in panels) + GAP * (len(panels) - 1)
