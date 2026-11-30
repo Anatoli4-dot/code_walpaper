@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.chrome-wallpaper/
+.codebase-memory/
+.serena/
+
+# Generated preview with embedded fonts
+/wallpaper.html
+
+# Local reference request with a signed upload URL
+/wallpaper-request.json
