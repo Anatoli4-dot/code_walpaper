@@ -9,7 +9,7 @@ __pycache__/
 .serena/
 
 # Generated preview with embedded fonts
-/wallpaper.html
+/variants/wallpaper.html
 
 # Local reference request with a signed upload URL
 /wallpaper-request.json

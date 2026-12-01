@@ -1,0 +1,216 @@
+{
+  "title": "Node.js · npm, TypeScript & PM2",
+  "platform_reference": "linux",
+  "panels": [
+    {
+      "title": "Node.js Runtime & Modules",
+      "groups": [
+        {
+          "title": "Node.js Runtime",
+          "rows": [
+            ["node --version", "show Node.js version"],
+            ["node app.js", "run the entry point"],
+            ["node --watch app.js", "rerun on edits"],
+            ["node --check app.js", "check JS syntax"],
+            ["node --env-file=.env app.js", "load environment file"]
+          ]
+        },
+        {
+          "title": "nvm",
+          "rows": [
+            ["nvm install --lts", "install the latest LTS"],
+            ["nvm use --lts", "select an installed LTS"],
+            ["nvm use", "use version from .nvmrc"],
+            ["nvm ls", "list local versions"],
+            ["node -p 'process.arch'", "show runtime architecture"]
+          ]
+        },
+        {
+          "title": "Modules",
+          "rows": [
+            ["\"type\": \"module\"", "use ESM for .js files"],
+            ["import fs from 'node:fs'", "import a built-in module"],
+            ["export default app", "export an ESM default"],
+            ["require('node:fs')", "import in CommonJS"],
+            ["module.exports = app", "export in CommonJS"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "npm & Dependencies",
+      "groups": [
+        {
+          "title": "npm Install",
+          "rows": [
+            ["npm ci", "install from lockfile"],
+            ["npm install express", "add a dependency"],
+            ["npm install -D typescript", "add a dev dependency"],
+            ["npm uninstall express", "remove a dependency"],
+            ["npm ci --omit=dev", "skip dev dependencies"]
+          ]
+        },
+        {
+          "title": "npm Scripts",
+          "rows": [
+            ["npm run", "list package scripts"],
+            ["npm run dev", "run dev script"],
+            ["npm run build", "run build script"],
+            ["npm test", "run test script"],
+            ["npm run test -- --watch", "pass an option to tests"]
+          ]
+        },
+        {
+          "title": "npm Inspection",
+          "rows": [
+            ["npm ls --depth=0", "list direct dependencies"],
+            ["npm outdated", "find package updates"],
+            ["npm explain express", "explain why installed"],
+            ["npm audit", "check known advisories"],
+            ["npm pack --dry-run", "preview package contents"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Workspaces & TypeScript",
+      "groups": [
+        {
+          "title": "pnpm",
+          "rows": [
+            ["pnpm install", "install dependencies"],
+            ["pnpm i --frozen-lockfile", "require a lockfile match"],
+            ["pnpm add zod", "add a dependency"],
+            ["pnpm add -D vitest", "add a dev dependency"],
+            ["pnpm exec vitest run", "run a local executable"]
+          ]
+        },
+        {
+          "title": "Workspaces",
+          "rows": [
+            ["npm pkg get workspaces", "show workspace config"],
+            ["npm test -w api", "test the api workspace"],
+            ["npm run build --workspaces", "build all workspaces"],
+            ["pnpm --filter api test", "test the api package"],
+            ["pnpm -r run build", "run builds recursively"]
+          ]
+        },
+        {
+          "title": "TypeScript",
+          "rows": [
+            ["tsconfig.json", "configure the compiler"],
+            ["npx tsc --init", "create compiler config"],
+            ["npx tsc --noEmit", "type-check only"],
+            ["npx tsc -p tsconfig.json", "build a project"],
+            ["npx tsx src/main.ts", "run a TypeScript file"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Testing & Debugging",
+      "groups": [
+        {
+          "title": "Node Test Runner",
+          "rows": [
+            ["node --test", "discover and run tests"],
+            ["node --test test/api.test.js", "run one test file"],
+            ["node --test --watch", "rerun on changes"],
+            ["node --test-name-pattern=login", "filter tests by name"],
+            ["node --test --test-reporter=spec", "use the spec reporter"]
+          ]
+        },
+        {
+          "title": "Debugging",
+          "rows": [
+            ["node --inspect app.js", "enable the inspector"],
+            ["node --inspect-brk app.js", "pause at startup"],
+            ["node --trace-warnings app.js", "print warning stacks"],
+            ["node --trace-uncaught app.js", "trace uncaught throws"],
+            ["node --cpu-prof app.js", "save a CPU profile"]
+          ]
+        },
+        {
+          "title": "Local HTTP",
+          "rows": [
+            ["curl -I localhost:3000", "request response headers"],
+            ["curl -fsS localhost:3000/health", "check API health"],
+            ["curl -v localhost:3000", "inspect HTTP exchange"],
+            ["lsof -i :3000", "find the port owner"],
+            ["node -p 'process.pid'", "print the process ID"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PM2 Process Management",
+      "groups": [
+        {
+          "title": "PM2 Processes",
+          "rows": [
+            ["pm2 start app.js --name api", "launch a named app"],
+            ["pm2 ls", "list managed apps"],
+            ["pm2 describe api", "inspect one app"],
+            ["pm2 restart api", "restart the app"],
+            ["pm2 reload api", "reload the app"]
+          ]
+        },
+        {
+          "title": "PM2 Monitoring",
+          "rows": [
+            ["pm2 logs api --lines 50", "tail recent app logs"],
+            ["pm2 monit", "view live CPU and memory"],
+            ["pm2 pid api", "print the app PID"],
+            ["pm2 stop api", "stop the app"],
+            ["pm2 delete api", "remove from PM2"]
+          ]
+        },
+        {
+          "title": "PM2 Deployment",
+          "rows": [
+            ["pm2 start ecosystem.config.js", "load app configuration"],
+            ["pm2 start app.js -i max", "use cluster mode"],
+            ["pm2 restart api --update-env", "refresh environment"],
+            ["pm2 startup", "print startup command"],
+            ["pm2 save", "persist process list"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Node.js & JavaScript Reference",
+      "groups": [
+        {
+          "title": "package.json",
+          "rows": [
+            ["\"scripts\"", "define runnable commands"],
+            ["\"dependencies\"", "list runtime packages"],
+            ["\"devDependencies\"", "list dev tools"],
+            ["\"exports\"", "define public entry points"],
+            ["\"engines\"", "declare supported runtimes"]
+          ]
+        },
+        {
+          "title": "Runtime State",
+          "rows": [
+            ["process.env.PORT", "read the port setting"],
+            ["process.argv.slice(2)", "read script arguments"],
+            ["process.cwd()", "get working directory"],
+            ["process.memoryUsage()", "read memory statistics"],
+            ["process.exitCode = 1", "set failure exit status"]
+          ]
+        },
+        {
+          "title": "Everyday JavaScript",
+          "rows": [
+            ["await Promise.all(tasks)", "wait for all tasks"],
+            ["JSON.parse(text)", "decode JSON text"],
+            ["JSON.stringify(data)", "encode JSON text"],
+            ["value ?? fallback", "default null or undefined"],
+            ["obj?.nested?.key", "read an optional path"]
+          ]
+        }
+      ]
+    }
+  ]
+}

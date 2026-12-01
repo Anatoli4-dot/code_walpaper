@@ -1,0 +1,218 @@
+{
+  "title": "Python",
+  "platform_reference": "linux",
+  "panels": [
+    {
+      "title": "Python Runtime",
+      "groups": [
+        {
+          "title": "Interpreter",
+          "rows": [
+            ["python3 --version", "show Python version"],
+            ["python3 -q", "open a quiet REPL"],
+            ["python3 app.py", "run a script"],
+            ["python3 -m myapp", "run a module"],
+            ["python3 -i app.py", "run, then open REPL"]
+          ]
+        },
+        {
+          "title": "Virtual Environments",
+          "rows": [
+            ["python3 -m venv .venv", "create an environment"],
+            [". .venv/bin/activate", "activate in bash/zsh"],
+            ["deactivate", "leave the environment"],
+            ["command -v python", "locate the interpreter"],
+            ["python -m pip -V", "check which pip runs"]
+          ]
+        },
+        {
+          "title": "Inspect the Runtime",
+          "rows": [
+            ["python -m site", "show module paths"],
+            ["python -m sysconfig", "show build settings"],
+            ["python -VV", "show build version"],
+            ["python -m pydoc json", "read module docs"],
+            ["help(str.split)", "show help in the REPL"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dependencies & Packaging",
+      "groups": [
+        {
+          "title": "Install Dependencies",
+          "rows": [
+            ["python -m pip install -r req.txt", "install reqs"],
+            ["python -m pip install -e .", "editable mode"],
+            ["python -m pip install '.[dev]'", "add dev extra"],
+            ["python -m pip check", "check deps"],
+            ["python -m pip list", "list packages"]
+          ]
+        },
+        {
+          "title": "Package a Project",
+          "rows": [
+            ["pyproject.toml", "project/tool config"],
+            ["python -m build", "build wheel and sdist"],
+            ["twine check dist/*", "check metadata"],
+            ["python -m pip wheel .", "build a wheel"],
+            ["python -m pip show requests", "inspect a package"]
+          ]
+        },
+        {
+          "title": "uv Workflow",
+          "rows": [
+            ["uv init", "initialize a project"],
+            ["uv add requests", "add a dependency"],
+            ["uv add --dev ruff", "add a dev dependency"],
+            ["uv sync --locked", "sync from lockfile"],
+            ["uv run pytest", "run project tests"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tests & Coverage",
+      "groups": [
+        {
+          "title": "Standard Library Tests",
+          "rows": [
+            ["python -m unittest", "discover tests"],
+            ["python -m unittest -v", "show test names"],
+            ["python -m unittest tests.test_api", "run one module"],
+            ["python -m unittest -f", "stop on failure"],
+            ["python -m doctest -v demo.py", "test doc examples"]
+          ]
+        },
+        {
+          "title": "pytest",
+          "rows": [
+            ["pytest -q", "concise test output"],
+            ["pytest -x", "stop on first failure"],
+            ["pytest -k login", "match test names"],
+            ["pytest tests/test_api.py", "run one file"],
+            ["pytest --lf", "rerun last failures"]
+          ]
+        },
+        {
+          "title": "Coverage",
+          "rows": [
+            ["coverage run -m pytest", "collect coverage"],
+            ["coverage report -m", "list missing lines"],
+            ["coverage html", "build HTML report"],
+            ["coverage erase", "clear coverage data"],
+            ["pytest -s", "show live stdout"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Debugging & Performance",
+      "groups": [
+        {
+          "title": "Debugging",
+          "rows": [
+            ["breakpoint()", "pause in the debugger"],
+            ["python -m pdb app.py", "debug from startup"],
+            ["python -X dev app.py", "enable development checks"],
+            ["python -X faulthandler app.py", "dump tracebacks on crash"],
+            ["python -W default app.py", "show default warnings"]
+          ]
+        },
+        {
+          "title": "pdb Commands",
+          "rows": [
+            ["l", "list source near current line"],
+            ["n", "run the next line"],
+            ["s", "step into a call"],
+            ["r", "continue until return"],
+            ["c", "continue execution"],
+            ["p expr", "print an expression"],
+            ["where", "inspect the call stack"]
+          ]
+        },
+        {
+          "title": "Performance",
+          "rows": [
+            ["python -m timeit 'sum(range(100))'", "time an expression"],
+            ["python -m cProfile app.py", "profile script calls"],
+            ["python -X importtime app.py", "time imports"],
+            ["python -X tracemalloc=5 app.py", "trace allocations"],
+            ["python -m profile app.py", "profile in pure Python"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quality & Utilities",
+      "groups": [
+        {
+          "title": "Ruff and Types",
+          "rows": [
+            ["ruff check .", "lint the project"],
+            ["ruff check --fix .", "apply safe lint fixes"],
+            ["ruff format .", "format code"],
+            ["ruff format --check .", "check formatting"],
+            ["mypy src", "type-check source"]
+          ]
+        },
+        {
+          "title": "Data and Files",
+          "rows": [
+            ["Path('file').read_text()", "read a text file"],
+            ["Path('.').glob('*.py')", "match Python files"],
+            ["json.loads(text)", "parse JSON text"],
+            ["json.dumps(data, indent=2)", "format JSON"],
+            ["Counter(items)", "count occurrences"]
+          ]
+        },
+        {
+          "title": "Handy Modules",
+          "rows": [
+            ["python -m json.tool data.json", "format a JSON file"],
+            ["python -m compileall -q src", "compile source files"],
+            ["python -m zipfile -l data.zip", "list ZIP contents"],
+            ["python -m calendar 2026", "print a calendar"],
+            ["python -m venv --help", "show module options"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Python Language",
+      "groups": [
+        {
+          "title": "Core Idioms",
+          "rows": [
+            ["enumerate(items)", "iterate with indices"],
+            ["zip(a, b)", "pair items"],
+            ["sorted(items, key=len)", "sort by length"],
+            ["d.get(key, fallback)", "read with default"],
+            ["with open(path) as f:", "close file on exit"]
+          ]
+        },
+        {
+          "title": "Imports and Entry Points",
+          "rows": [
+            ["from pathlib import Path", "import a name"],
+            ["import json as j", "import with an alias"],
+            ["if __name__ == \"__main__\":", "guard entry point"],
+            ["__init__.py", "mark a regular package"],
+            ["__main__.py", "package entry for -m"]
+          ]
+        },
+        {
+          "title": "Iteration and Collections",
+          "rows": [
+            ["[x*x for x in xs]", "build a list"],
+            ["(x*x for x in xs)", "generate values lazily"],
+            ["{k: v for k, v in pairs}", "build a dictionary"],
+            ["set(items)", "get distinct items"],
+            ["any(flags)", "check for a truthy value"]
+          ]
+        }
+      ]
+    }
+  ]
+}

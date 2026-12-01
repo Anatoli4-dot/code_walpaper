@@ -11,8 +11,10 @@ Layout engine
 * Each column fills the grid by sharing leftover height between its
   non-packed panels, proportionally to their row counts.
 """
+import argparse
 import base64
 import html
+import json
 import os
 from pathlib import Path
 import random
@@ -22,6 +24,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
+VARIANTS_DIR = ROOT / "variants"
 FONT_DIR = Path(os.getenv("WALLPAPER_FONT_DIR", "~/Library/Fonts")).expanduser()
 MAC_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -687,11 +690,68 @@ def build_columns():
     return [c1, c2, c3, c4, c5, c6]
 
 
-def build():
+def load_variant(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Expected a JSON object.")
+    title = data.get("title")
+    panels = data.get("panels")
+    reference = data.get("platform_reference")
+    if not isinstance(title, str) or not title.strip() or not title.isprintable():
+        raise ValueError("Expected a non-empty wallpaper title.")
+    if reference not in ("linux", "macos"):
+        raise ValueError("Expected platform_reference to be linux or macos.")
+    if not isinstance(panels, list) or len(panels) != 6:
+        raise ValueError("Expected six thematic panels.")
+
+    themed = []
+    for index, panel in enumerate(panels):
+        if not isinstance(panel, dict):
+            raise ValueError(f"Panel {index + 1}: expected an object.")
+        heading = panel.get("title")
+        groups = panel.get("groups")
+        if not isinstance(heading, str) or not heading.strip() or not heading.isprintable():
+            raise ValueError(f"Panel {index + 1}: expected a title.")
+        if not isinstance(groups, list) or not groups:
+            raise ValueError(f"{heading}: expected a list of groups.")
+
+        accent = (CYAN, AMBER)[index % 2]
+        body = []
+        row_count = 0
+        width = 0
+        for group in groups:
+            if not isinstance(group, dict):
+                raise ValueError(f"{heading}: expected a group object.")
+            name = group.get("title")
+            rows = group.get("rows")
+            if not isinstance(name, str) or not name.strip() or not name.isprintable():
+                raise ValueError(f"{heading}: expected a group title.")
+            if not isinstance(rows, list) or not rows or any(
+                not isinstance(pair, list) or len(pair) != 2
+                or any(not isinstance(value, str) or not value.strip() or not value.isprintable() for value in pair)
+                for pair in rows
+            ):
+                raise ValueError(f"{name}: expected non-empty [key, description] rows on single lines.")
+            body.append(f'<div>{rows_plain([name], BOLD)}{rows_kv(rows)}</div>')
+            row_count += 1 + len(rows)
+            width = max(width, len(name) * CHAR_W, kv_width(rows))
+        themed.append(Panel(heading, "".join(body), row_count, accent, min_width=width))
+
+    # Keep the terminal dashboard and replace three parts of its reference grid.
+    columns = build_columns()
+    platform_panel = columns[1][0 if reference == "linux" else 1]
+    columns[1] = themed[:2] + [platform_panel]
+    columns[3] = themed[2:4] + columns[3][:2]
+    columns[4] = themed[4:] + columns[4][2:]
+    return title, columns
+
+
+def build(variant=None, *, transparent=False, column_widths=None):
     grid_height = H - PAD * 2 - TOPBAR_H - BOTBAR_H - GAP
     column_height = grid_height - GAP
-    cols = build_columns()
-    if len(COLS) != len(cols) or sum(COLS) + GAP * (len(cols) - 1) != W - PAD * 2:
+    title, cols = variant if variant is not None else ("", build_columns())
+    column_widths = COLS if column_widths is None else column_widths
+    if len(column_widths) != len(cols) or sum(column_widths) + GAP * (len(cols) - 1) != W - PAD * 2:
         raise ValueError("Column widths and gaps must fill the wallpaper.")
 
     def col_height(panels, lh):
@@ -706,7 +766,7 @@ def build():
 
     inner_pad = 26  # panel padding (12+12) + borders
     columns_html = []
-    for width, panels in zip(COLS, cols):
+    for width, panels in zip(column_widths, cols):
         extra = column_height - col_height(panels, lh)
         stretch_rows = sum(p.rows for p in panels if not p.pack)
         html_parts = []
@@ -727,7 +787,7 @@ def build():
     topbar = (
         '<div class="topbar">'
         f'<div class="tabs">{tabs}</div>'
-        '<div class="path">~/Developer/dotfiles</div>'
+        f'<div class="path">{esc(title) if variant is not None else "~/Developer/dotfiles"}</div>'
         '<div class="right"><span class="ok">100%</span><span class="sep"></span>'
         '<span>Wi-Fi</span><span class="sep"></span><span>Thu, May 15&nbsp;&nbsp;23:47</span></div>'
         '</div>'
@@ -803,32 +863,33 @@ body{{background:{BG};font-family:'JBM',monospace;font-size:{FS}px;color:{GREY};
 .norm{{color:{GREEN};font-weight:700;letter-spacing:.8px}}
 .dim{{color:{DIM}}}
 """
+    if transparent:
+        css += """
+body,.wrap{background:transparent}
+.wrap:after{background:none}
+.panel{background:rgba(5,7,10,.08);border-color:rgba(77,216,255,.32);box-shadow:none}
+.ptitle,.topbar,.botbar{background:rgba(12,17,23,.42)}
+.ptitle,.botbar{border-color:rgba(77,216,255,.32)}
+"""
 
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head>'
             f'<body><div class="wrap">{topbar}<div class="grid">{"".join(columns_html)}</div>'
             f'{botbar}</div></body></html>')
 
 
-def main():
+def render_wallpaper(chrome, html, output_dir, name, original=False, *, transparent=False):
     from PIL import Image
 
-    chrome = os.getenv("WALLPAPER_CHROME") or next(
-        (path for name in ("google-chrome", "chromium", "chromium-browser")
-         if (path := shutil.which(name))),
-        MAC_CHROME if MAC_CHROME.is_file() else None,
-    )
-    if not chrome:
-        raise SystemExit("Chrome or Chromium is required. Set WALLPAPER_CHROME to its path.")
-
-    html_path = ROOT / "wallpaper.html"
-    html_path.write_text(build(), encoding="utf-8")
-    with TemporaryDirectory(prefix="wallpaper-") as temp_dir:
-        png = Path(temp_dir) / "dev-team-wallpaper.png"
-        jpg = png.with_suffix(".jpg")
+    output_dir.mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix="wallpaper-", dir=output_dir) as temp_dir:
+        html_path = (output_dir if original else Path(temp_dir)) / "wallpaper.html"
+        html_path.write_text(html, encoding="utf-8")
+        png = Path(temp_dir) / f"{name}.png"
         cmd = [
             chrome, "--headless", "--disable-gpu", "--hide-scrollbars",
             "--force-device-scale-factor=1", "--force-color-profile=srgb",
             "--disable-lcd-text", "--virtual-time-budget=2000", "--no-first-run",
+            *(["--default-background-color=00000000"] if transparent else []),
             f"--user-data-dir={temp_dir}/profile",
             f"--window-size={W},{H}", f"--screenshot={png}", html_path.as_uri(),
         ]
@@ -838,10 +899,52 @@ def main():
         with Image.open(png) as image:
             if image.size != (W, H):
                 raise ValueError(f"Chrome returned {image.size}, expected {(W, H)}.")
-            image.convert("RGB").save(jpg, quality=94, subsampling=0)
-        for output in (png, jpg):
-            shutil.copyfile(output, ROOT / output.name)
-            print(f"{output.name}: {W}×{H}")
+            if transparent and ("A" not in image.getbands() or image.getchannel("A").getextrema() != (0, 255)):
+                raise ValueError("Chrome did not render a transparent PNG.")
+            if original:
+                jpg = png.with_suffix(".jpg")
+                image.convert("RGB").save(jpg, quality=94, subsampling=0)
+                jpg.replace(output_dir / jpg.name)
+                print(f"{jpg.name}: {W}×{H}")
+        png.replace(output_dir / png.name)
+        print(f"{(output_dir / png.name).relative_to(ROOT)}: {W}×{H}")
+
+
+def main():
+    variants = {path.stem: path for path in sorted(VARIANTS_DIR.glob("*.json"))}
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--variant", choices=variants, help="Generate one themed PNG.")
+    group.add_argument("--all-variants", action="store_true", help="Generate every themed PNG.")
+    parser.add_argument("--transparent", action="store_true", help="Generate transparent PNGs with a -transparent suffix.")
+    args = parser.parse_args()
+
+    chrome = os.getenv("WALLPAPER_CHROME") or next(
+        (path for name in ("google-chrome", "chromium", "chromium-browser")
+         if (path := shutil.which(name))),
+        MAC_CHROME if MAC_CHROME.is_file() else None,
+    )
+    if not chrome:
+        raise SystemExit("Chrome or Chromium is required. Set WALLPAPER_CHROME to its path.")
+
+    if not args.variant and not args.all_variants:
+        if args.transparent:
+            render_wallpaper(
+                chrome, build(transparent=True), VARIANTS_DIR, "dev-team-wallpaper-transparent", transparent=True,
+            )
+        else:
+            render_wallpaper(chrome, build(), VARIANTS_DIR, "dev-team-wallpaper", original=True)
+        return
+
+    names = [args.variant] if args.variant else variants
+    for name in names:
+        path = variants[name]
+        try:
+            html = build(load_variant(path), transparent=args.transparent)
+            output_name = f"{name}-transparent" if args.transparent else name
+            render_wallpaper(chrome, html, VARIANTS_DIR, output_name, transparent=args.transparent)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"{path.name}: {error}\n")
 
 
 if __name__ == "__main__":

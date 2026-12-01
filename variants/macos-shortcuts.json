@@ -1,0 +1,216 @@
+{
+  "title": "macOS · Keyboard Shortcuts",
+  "platform_reference": "linux",
+  "panels": [
+    {
+      "title": "Apps & Windows",
+      "groups": [
+        {
+          "title": "App Switching",
+          "rows": [
+            ["Cmd+Tab", "switch to next app"],
+            ["Cmd+Shift+Tab", "switch to previous app"],
+            ["Cmd+Backtick", "cycle app windows"],
+            ["Cmd+H", "hide front app"],
+            ["Cmd+Opt+H", "hide other apps"]
+          ]
+        },
+        {
+          "title": "Windows",
+          "rows": [
+            ["Cmd+M", "minimize front window"],
+            ["Cmd+W", "close front window or tab"],
+            ["Ctrl+Cmd+F", "toggle full screen"],
+            ["Cmd+Q", "quit front app"],
+            ["Cmd+Opt+Esc", "open Force Quit"]
+          ]
+        },
+        {
+          "title": "macOS Actions",
+          "rows": [
+            ["Cmd+Space", "open Spotlight"],
+            ["Ctrl+Cmd+Q", "lock the screen"],
+            ["Ctrl+Cmd+Space", "open Character Viewer"],
+            ["Cmd+Comma", "open front app settings"],
+            ["Opt+Cmd+D", "toggle the Dock"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Finder",
+      "groups": [
+        {
+          "title": "Finder Locations",
+          "rows": [
+            ["Cmd+Shift+G", "go to a folder path"],
+            ["Cmd+Shift+H", "open Home"],
+            ["Cmd+Shift+A", "open Applications"],
+            ["Cmd+Shift+U", "open Utilities"],
+            ["Cmd+Up", "open parent folder"]
+          ]
+        },
+        {
+          "title": "Finder Files",
+          "rows": [
+            ["Space", "preview with Quick Look"],
+            ["Return", "rename selected item"],
+            ["Cmd+I", "get item info"],
+            ["Cmd+Shift+N", "create a folder"],
+            ["Cmd+Delete", "move item to Trash"]
+          ]
+        },
+        {
+          "title": "Finder Views",
+          "rows": [
+            ["Cmd+1", "icon view"],
+            ["Cmd+2", "list view"],
+            ["Cmd+3", "column view"],
+            ["Cmd+4", "gallery view"],
+            ["Cmd+Shift+Period", "toggle hidden files"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Text Editing",
+      "groups": [
+        {
+          "title": "Edit Text",
+          "rows": [
+            ["Cmd+X / Cmd+C", "cut / copy"],
+            ["Cmd+V", "paste"],
+            ["Opt+Shift+Cmd+V", "paste and match style"],
+            ["Cmd+Z", "undo"],
+            ["Cmd+Shift+Z", "redo"]
+          ]
+        },
+        {
+          "title": "Move the Cursor",
+          "rows": [
+            ["Opt+Left / Right", "move by word"],
+            ["Cmd+Left / Right", "start / end of line"],
+            ["Cmd+Up / Down", "start / end of document"],
+            ["Opt+Delete", "delete previous word"],
+            ["Shift+Arrow", "extend text selection"]
+          ]
+        },
+        {
+          "title": "Find and Format",
+          "rows": [
+            ["Cmd+A", "select all"],
+            ["Cmd+F", "find text"],
+            ["Cmd+G", "find next match"],
+            ["Cmd+Shift+G", "find previous match"],
+            ["Cmd+B / Cmd+I", "toggle bold / italic"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Desktop & Accessibility",
+      "groups": [
+        {
+          "title": "Screenshots",
+          "rows": [
+            ["Cmd+Shift+3", "capture entire screen"],
+            ["Cmd+Shift+4", "capture a selection"],
+            ["Cmd+Shift+4, Space", "capture a window"],
+            ["Cmd+Shift+5", "open capture controls"],
+            ["Add Ctrl to capture combo", "copy to clipboard"]
+          ]
+        },
+        {
+          "title": "Desktop and Spaces",
+          "rows": [
+            ["Ctrl+Up", "open Mission Control"],
+            ["Ctrl+Down", "show front app windows"],
+            ["Ctrl+Left / Right", "switch desktop spaces"],
+            ["Cmd+F3", "show desktop"],
+            ["Fn+Q", "open Quick Note"]
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "rows": [
+            ["Opt+Cmd+F5", "show accessibility shortcuts"],
+            ["Cmd+F5", "toggle VoiceOver"],
+            ["Opt+Cmd+8", "toggle zoom if enabled"],
+            ["Opt+Cmd+Plus", "zoom in if enabled"],
+            ["Opt+Cmd+Minus", "zoom out if enabled"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terminal",
+      "groups": [
+        {
+          "title": "Terminal Tabs",
+          "rows": [
+            ["Cmd+N", "open new window"],
+            ["Cmd+T", "open new tab"],
+            ["Cmd+Shift+T", "toggle tab bar"],
+            ["Cmd+Shift+Backslash", "show tab overview"],
+            ["Cmd+K", "clear to start"]
+          ]
+        },
+        {
+          "title": "Terminal Navigation",
+          "rows": [
+            ["Cmd+Up", "jump to previous mark"],
+            ["Cmd+Down", "jump to next mark"],
+            ["Cmd+L", "clear to previous mark"],
+            ["Cmd+F", "find in scrollback"],
+            ["Cmd+S", "export text"]
+          ]
+        },
+        {
+          "title": "Shell Editing · Emacs Mode",
+          "rows": [
+            ["Ctrl+A / Ctrl+E", "start / end of line"],
+            ["Ctrl+K", "cut to line end"],
+            ["Ctrl+U", "cut to line start"],
+            ["Ctrl+R", "search history"],
+            ["Ctrl+C", "interrupt command"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Safari",
+      "groups": [
+        {
+          "title": "Safari Tabs",
+          "rows": [
+            ["Cmd+T", "create a new tab"],
+            ["Cmd+W", "close current tab"],
+            ["Cmd+Shift+T", "reopen closed tab"],
+            ["Ctrl+Tab", "select next tab"],
+            ["Ctrl+Shift+Tab", "select previous tab"]
+          ]
+        },
+        {
+          "title": "Safari Navigation",
+          "rows": [
+            ["Cmd+L", "focus address bar"],
+            ["Cmd+R", "reload page"],
+            ["Cmd+[ / Cmd+]", "go back / forward"],
+            ["Cmd+F", "find on this page"],
+            ["Cmd+Y", "show browser history"]
+          ]
+        },
+        {
+          "title": "Safari Reading",
+          "rows": [
+            ["Cmd+Plus / Minus", "zoom in / out"],
+            ["Cmd+0", "reset page zoom"],
+            ["Cmd+Shift+R", "toggle Reader if available"],
+            ["Cmd+D", "bookmark the page"],
+            ["Cmd+Shift+D", "add to Reading List"]
+          ]
+        }
+      ]
+    }
+  ]
+}

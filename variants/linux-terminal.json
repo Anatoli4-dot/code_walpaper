@@ -1,0 +1,216 @@
+{
+  "title": "Linux · Terminal",
+  "platform_reference": "macos",
+  "panels": [
+    {
+      "title": "Files & Permissions",
+      "groups": [
+        {
+          "title": "Navigation",
+          "rows": [
+            ["pwd", "show current directory"],
+            ["ls -lah", "list files with details"],
+            ["cd -", "return to last directory"],
+            ["realpath file", "print absolute path"],
+            ["tree -L 2", "show two levels"]
+          ]
+        },
+        {
+          "title": "Files and Links",
+          "rows": [
+            ["mkdir -p src/lib", "create nested directories"],
+            ["cp -a src/ dst/", "preserve file attributes"],
+            ["mv -i old new", "ask before overwrite"],
+            ["ln -s target link", "create a symbolic link"],
+            ["stat file", "show file metadata"]
+          ]
+        },
+        {
+          "title": "Permissions",
+          "rows": [
+            ["ls -l file", "read permissions"],
+            ["chmod u+x script.sh", "make executable for owner"],
+            ["chmod go-w file", "clear group/other write"],
+            ["id", "show user and groups"],
+            ["umask", "show default mask"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Search & Text Processing",
+      "groups": [
+        {
+          "title": "Find and Search",
+          "rows": [
+            ["find . -type f -name '*.log'", "find logs"],
+            ["find . -type f -mtime -1", "changed in 24h"],
+            ["grep -Rn 'error' .", "search recursively"],
+            ["rg -n 'TODO'", "search with ripgrep"],
+            ["command -v bash", "locate command"]
+          ]
+        },
+        {
+          "title": "Read Text",
+          "rows": [
+            ["less file.log", "page through a file"],
+            ["head -n 20 file", "read the first 20 lines"],
+            ["tail -F app.log", "follow a rotating log"],
+            ["wc -l file", "count lines"],
+            ["diff -u old new", "compare two files"]
+          ]
+        },
+        {
+          "title": "Text Pipelines",
+          "rows": [
+            ["sort names | uniq -c", "count unique lines"],
+            ["cut -d: -f1 /etc/passwd", "extract first field"],
+            ["awk '{print $1}' file", "print first word"],
+            ["sed -n '5,10p' file", "show lines 5 to 10"],
+            ["tee output.txt", "display and save stdin"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Processes & Resources",
+      "groups": [
+        {
+          "title": "Processes",
+          "rows": [
+            ["ps aux", "list processes"],
+            ["pgrep -af nginx", "find by full command"],
+            ["top", "watch active processes"],
+            ["kill -TERM PID", "request termination"],
+            ["nice -n 10 job.sh", "run at lower priority"]
+          ]
+        },
+        {
+          "title": "Jobs in Bash",
+          "rows": [
+            ["command &", "launch in background"],
+            ["jobs -l", "show shell jobs and PIDs"],
+            ["Ctrl+Z", "suspend foreground job"],
+            ["bg %1", "resume job in background"],
+            ["fg %1", "move job to foreground"]
+          ]
+        },
+        {
+          "title": "Storage and Memory",
+          "rows": [
+            ["df -h", "show filesystem usage"],
+            ["du -sh .", "size current directory"],
+            ["lsblk -f", "show disks and filesystems"],
+            ["free -h", "show memory and swap"],
+            ["uptime", "show uptime and load"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Services & Packages",
+      "groups": [
+        {
+          "title": "systemd",
+          "rows": [
+            ["systemctl status nginx", "inspect service state"],
+            ["systemctl list-timers", "list scheduled timers"],
+            ["systemctl --failed", "show failed units"],
+            ["systemctl --user status", "inspect user services"],
+            ["systemctl cat nginx", "show service definition"]
+          ]
+        },
+        {
+          "title": "System Logs",
+          "rows": [
+            ["journalctl -b", "logs from this boot"],
+            ["journalctl -u nginx -n 50", "show 50 service entries"],
+            ["journalctl -fu nginx", "follow service logs"],
+            ["journalctl --since today", "list today's entries"],
+            ["journalctl -p err -b", "errors since boot"]
+          ]
+        },
+        {
+          "title": "Packages",
+          "rows": [
+            ["apt search ripgrep", "search Debian packages"],
+            ["apt show ripgrep", "show package metadata"],
+            ["sudo apt update", "refresh APT indexes"],
+            ["dnf info ripgrep", "inspect a Fedora package"],
+            ["pacman -Ss ripgrep", "search Arch repositories"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Networking & Archives",
+      "groups": [
+        {
+          "title": "Network Status",
+          "rows": [
+            ["ip -br addr", "list addresses"],
+            ["ip route", "show routes"],
+            ["ss -ltn", "list TCP listeners"],
+            ["getent hosts example.com", "resolve a hostname"],
+            ["ping -c 4 example.com", "send four probes"]
+          ]
+        },
+        {
+          "title": "Remote Connections",
+          "rows": [
+            ["ssh user@host", "open remote shell"],
+            ["scp file user@host:~/", "copy a file to host"],
+            ["sftp user@host", "transfer files over SSH"],
+            ["rsync -avn src/ dst/", "preview archive sync"],
+            ["curl -I https://example.com", "request headers"]
+          ]
+        },
+        {
+          "title": "Archives",
+          "rows": [
+            ["tar -czf app.tgz app/", "compress a directory"],
+            ["tar -tzf app.tgz", "list archive members"],
+            ["tar -xzf app.tgz", "extract gzip archive"],
+            ["unzip -l app.zip", "list a ZIP archive"],
+            ["gzip -k app.log", "compress and keep source"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bash & tmux",
+      "groups": [
+        {
+          "title": "Readline Shortcuts",
+          "rows": [
+            ["Ctrl+A / Ctrl+E", "start / end of line"],
+            ["Alt+B / Alt+F", "move by words"],
+            ["Ctrl+U / Ctrl+K", "kill to start / end"],
+            ["Ctrl+Y", "paste last killed text"],
+            ["Ctrl+R", "search command history"]
+          ]
+        },
+        {
+          "title": "Bash Redirects",
+          "rows": [
+            ["cmd > out.log", "write stdout to file"],
+            ["cmd >> out.log", "append stdout"],
+            ["cmd 2> err.log", "write stderr to file"],
+            ["cmd > all.log 2>&1", "combine both streams"],
+            ["cmd < input.txt", "read stdin from file"]
+          ]
+        },
+        {
+          "title": "tmux",
+          "rows": [
+            ["tmux new -s dev", "start a named session"],
+            ["tmux ls", "list sessions"],
+            ["tmux attach -t dev", "attach to session"],
+            ["Ctrl+B then D", "detach session"],
+            ["Ctrl+B then %", "split left and right"]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,9 +4,33 @@
 
 У блоці tmux послідовності починаються з `Ctrl+A`, як у прикладі `~/.tmux.conf` на шпалерах. Якщо у вас стандартна конфігурація tmux, починайте з `Ctrl+B`. Клавіші `|`, `-`, `h` і `l` задані в прикладі конфігурації.
 
-![Шпалери Code Wallpaper](dev-team-wallpaper.png)
+![Шпалери Code Wallpaper](variants/dev-team-wallpaper.png)
 
-Готові файли для робочого столу — [PNG](dev-team-wallpaper.png) і [JPEG](dev-team-wallpaper.jpg).
+Усі готові шпалери зібрано в папці [`variants/`](variants/). Оригінал доступний у [PNG](variants/dev-team-wallpaper.png), [JPEG](variants/dev-team-wallpaper.jpg) і [PNG з прозорим фоном](variants/dev-team-wallpaper-transparent.png).
+
+## HTML-заставка
+
+Відкрийте [`variants/index.html`](variants/index.html) локально або вкажіть цей файл у програмі заставки. П’ять прозорих шпалер змінюються по колу кожні 10 хвилин. Зображення пропорційно вписується у вікно й зберігає прозорий фон.
+
+## Тематичні шпалери
+
+Усі варіанти використовують шестиколонковий макет оригіналу й мають роздільність 3456 × 2160. У кожному PNG тематичні панелі поєднано зі спільними довідковими блоками. Поруч лежить JSON із групами підказок і парами `["команда або клавіші", "опис"]`.
+
+| Тема | Шпалери | Прозора копія | Набір |
+| --- | --- | --- | --- |
+| Python | [PNG](variants/python.png) | [PNG](variants/python-transparent.png) | [JSON](variants/python.json) |
+| Node.js, npm, TypeScript і PM2 | [PNG](variants/nodejs.png) | [PNG](variants/nodejs-transparent.png) | [JSON](variants/nodejs.json) |
+| Linux і термінал | [PNG](variants/linux-terminal.png) | [PNG](variants/linux-terminal-transparent.png) | [JSON](variants/linux-terminal.json) |
+| Клавіатурні скорочення macOS | [PNG](variants/macos-shortcuts.png) | [PNG](variants/macos-shortcuts-transparent.png) | [JSON](variants/macos-shortcuts.json) |
+
+Після редагування JSON згенеруйте один варіант або всі одразу.
+
+```sh
+python3 build_wallpaper.py --variant python
+python3 build_wallpaper.py --all-variants
+```
+
+Додайте `--transparent`, щоб згенерувати копії з прозорим фоном і суфіксом `-transparent.png`.
 
 ## Як згенерувати шпалери
 
@@ -19,7 +43,7 @@ python -m pip install 'Pillow>=10'
 python build_wallpaper.py
 ```
 
-Після запуску в папці проєкту з'являться `wallpaper.html` для попереднього перегляду та оновлені PNG і JPEG.
+Після запуску в `variants/` з'являться `wallpaper.html` для попереднього перегляду та оновлені PNG і JPEG.
 
 ## Як додати підказку
 
@@ -31,6 +55,4 @@ python build_wallpaper.py
 
 ## Що можна покращити далі
 
-- Якщо підказки часто редагуватимуться, винести їх у JSON і перевіряти структуру під час збірки. Тоді додавання команд не вимагатиме змін у Python.
-- Додати набори команд за темами, наприклад Python, JavaScript або DevOps. Для кожного набору залишити найчастіше вживані команди, щоб зберегти читабельність.
 - Додати окремий макет 16:9 і перевіряти в Chrome, що найдовші рядки й нижні панелі вміщуються в обох форматах.

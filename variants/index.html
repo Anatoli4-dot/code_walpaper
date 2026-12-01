@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Wallpaper</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <img id="wallpaper" src="dev-team-wallpaper-transparent.png" alt="" draggable="false">
+  <script>
+    const wallpaper = document.getElementById("wallpaper");
+    const slides = [
+      wallpaper.getAttribute("src"),
+      "python-transparent.png",
+      "nodejs-transparent.png",
+      "linux-terminal-transparent.png",
+      "macos-shortcuts-transparent.png",
+    ];
+    const slideDuration = 10 * 60 * 1000;
+    const startedAt = Date.now();
+    let timer;
+
+    function showCurrentSlide() {
+      clearTimeout(timer);
+      const elapsed = Math.max(0, Date.now() - startedAt);
+      const index = Math.floor(elapsed / slideDuration) % slides.length;
+      if (wallpaper.getAttribute("src") !== slides[index]) {
+        wallpaper.src = slides[index];
+      }
+      timer = setTimeout(showCurrentSlide, slideDuration - elapsed % slideDuration);
+    }
+
+    showCurrentSlide();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) showCurrentSlide();
+    });
+  </script>
+</body>
+</html>
