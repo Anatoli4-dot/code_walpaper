@@ -147,8 +147,13 @@ function render(data) {
   value("uptime", uptimeLabel(data.uptime));
   meter("cpu", data.cpu);
   data.cores.forEach((percent, index) => meter(`core${index}`, percent));
-  meter("memory", data.memory.free / data.memory.total * 100, sizeLabel(data.memory.free));
-  value("installed", sizeLabel(data.memory.total));
+  const { available, free, total } = data.memory;
+  if (available != null && total > 0) {
+    meter("memory", available / total * 100, sizeLabel(available));
+  } else {
+    meter("memory", null);
+  }
+  value("memoryDetails", `${sizeLabel(free)} / ${sizeLabel(total)}`);
   if (data.disk && data.disk.total > 0) {
     meter("disk", data.disk.free / data.disk.total * 100, sizeLabel(data.disk.free));
     value("diskSize", sizeLabel(data.disk.total));

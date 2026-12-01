@@ -60,7 +60,11 @@ def render(core_count, process_count):
     system_panels = [
         Panel("System · Live", "".join(metric(*row) for row in system), len(system)),
         Panel("CPU Usage", meter("cpu", "Total", GREEN) + chart + cores, core_count + 1, AMBER, extra=56),
-        Panel("Memory", meter("memory", "Free RAM", GREEN) + metric("installed", "Installed"), 2, GREEN),
+        Panel(
+            "Memory",
+            meter("memory", "Available est.", GREEN) + metric("memoryDetails", "Free / Total"),
+            2, GREEN,
+        ),
         Panel("Disk · Home volume", meter("disk", "Available", CYAN) + metric("diskSize", "Capacity"), 2),
         Panel(
             "Network · Wi-Fi / Ethernet",

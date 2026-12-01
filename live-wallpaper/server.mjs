@@ -85,11 +85,32 @@ async function readNetwork() {
   return matched ? { rx: rx * 1000 / elapsed, tx: tx * 1000 / elapsed } : null;
 }
 
+async function readMemory() {
+  const total = totalmem();
+  const fallback = { free: freemem(), available: null, total };
+  if (platform() !== "darwin") return fallback;
+
+  const { stdout } = await runCommand("/usr/bin/vm_stat", [], commandOptions).catch(() => ({ stdout: "" }));
+  const pageSize = Number(stdout.match(/page size of (\d+) bytes/)?.[1]);
+  const counts = new Map(Array.from(
+    stdout.matchAll(/^(Pages free|File-backed pages|Pages purgeable):\s+(\d+)\./gm),
+    ([, name, count]) => [name, Number(count)],
+  ));
+  if (!pageSize || counts.size !== 3) return fallback;
+
+  // Estimate what can be reused from unused, file-backed, and purgeable pages.
+  // vm_stat reports speculative pages separately from "Pages free".
+  const free = counts.get("Pages free") * pageSize;
+  const reusable = (counts.get("File-backed pages") + counts.get("Pages purgeable")) * pageSize;
+  return { free, available: Math.min(total, free + reusable), total };
+}
+
 async function collect() {
   const extras = Promise.all([
     statfs(homedir()).catch(() => null),
     readProcesses().catch(() => null),
     readNetwork().catch(() => null),
+    readMemory(),
   ]);
   let current = cpuSample();
   let previous = baseline;
@@ -112,7 +133,7 @@ async function collect() {
     totalSum += total;
     return cpuPercent(busy, total);
   });
-  const [disk, processes, network] = await extras;
+  const [disk, processes, network, memory] = await extras;
   return {
     sampledAt: Date.now(),
     os: osLabel,
@@ -122,7 +143,7 @@ async function collect() {
     uptime: uptime(),
     cpu: cpuPercent(busySum, totalSum),
     cores: cores.slice(0, limits.maxCores),
-    memory: { free: freemem(), total: totalmem() },
+    memory,
     disk: disk && { free: disk.bavail * disk.bsize, total: disk.blocks * disk.bsize },
     processes,
     network,
